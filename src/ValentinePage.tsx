@@ -92,12 +92,18 @@ const ValentinePage: React.FC = () => {
     setShowConfetti(true)
     setTimeout(() => setShowConfetti(false), 3500)
     if (audioRef.current) {
-      audioRef.current.currentTime = 8
-      audioRef.current.volume = 0.6
-      audioRef.current
-        .play()
-        .then(() => setAudioPlaying(true))
-        .catch(() => setAudioPlaying(false))
+      const audio = audioRef.current
+      audio.volume = 0.6
+      const seek = () => {
+        audio.currentTime = 8
+        audio.play().then(() => setAudioPlaying(true)).catch(() => setAudioPlaying(false))
+      }
+      if (audio.readyState >= 1) {
+        seek()
+      } else {
+        audio.addEventListener('loadedmetadata', seek, { once: true })
+        audio.load()
+      }
     }
   }
 
@@ -262,7 +268,7 @@ const ValentinePage: React.FC = () => {
       {showConfetti && <ConfettiBurst />}
 
       {/* ── Audio element ── */}
-      <audio ref={audioRef} loop src={SONG_PATH} />
+      <audio ref={audioRef} loop preload="auto" src={SONG_PATH} />
 
       {/* ── Page background ── */}
       <div
