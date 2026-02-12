@@ -65,7 +65,7 @@ const NO_LABELS = [
 const ValentinePage: React.FC = () => {
   const [scene, setScene] = useState<'question' | 'yes'>('question')
   const [photoIdx, setPhotoIdx] = useState(0)
-  const [fading, setFading] = useState(false)
+  const [_fading, setFading] = useState(false)
   const [noClicks, setNoClicks] = useState(0)
   const [noStyle, setNoStyle] = useState<React.CSSProperties>({})
   const [noVisible, setNoVisible] = useState(true)
